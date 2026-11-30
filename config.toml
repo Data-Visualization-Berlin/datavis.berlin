@@ -53,15 +53,15 @@ buildFuture = true
 [languages]
   [languages.en]
     baseURL = "https://datavis.berlin"
-    LanguageName = "English"
-    languageCode = "en"
+    label = "English"
+    locale = "en"
     weight = 1
     disableKinds = ["taxonomy", "section"]
   [languages.de]
     title = "Datenvisualisierung Berlin"
     baseURL = "https://de.datavis.berlin"
-    LanguageName = "Deutsch"
-    languageCode = "de"
+    label = "Deutsch"
+    locale = "de"
     weight = 2
     disableKinds = ["taxonomy", "section"]
     [languages.de.params]

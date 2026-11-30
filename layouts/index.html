@@ -7,7 +7,7 @@
         {{ $current := .Site.Language.Lang }}
         {{ range (where $.Site.Home.AllTranslations "Language.Lang" "!=" $current) }}
         <a href="{{ .Permalink }}" rel="alternate" hreflang="{{ .Language.Lang }}">
-          {{  .Language.LanguageName }}
+          {{  .Language.Label }}
         </a>
         {{ end }}
       </nav>
@@ -27,13 +27,13 @@
         {{ partial "jobs.html" (dict "context" . "id" "jobs") }}
         <small class="note">{{ i18n "contact" (dict "link" "https://github.com/Data-Visualization-Berlin/Datavis-Berlin-Website") | safeHTML }} {{ (i18n "rss" ("jobs.xml" | absURL)) | safeHTML }}</small>
       </section>
-      {{ partial "list.html" (dict "items" $.Site.Data "id" "professional" "layout" "wrap") }}
+      {{ partial "list.html" (dict "items" hugo.Data "id" "professional" "layout" "wrap") }}
       {{ partial "headline.html" (dict "id" "places" "label" (i18n "places")) }}
-      {{ partial "list.html" (dict "items" $.Site.Data "id" "places" "layout" "wrap") }}
+      {{ partial "list.html" (dict "items" hugo.Data "id" "places" "layout" "wrap") }}
       {{ partial "headline.html" (dict "id" "meet" "label" (i18n "meet")) }}
-      {{ partial "list.html" (dict "items" $.Site.Data "id" "meet" "layout" "columns") }}
+      {{ partial "list.html" (dict "items" hugo.Data "id" "meet" "layout" "columns") }}
       {{ partial "headline.html" (dict "id" "programmes" "label" (i18n "programmes")) }}
-      {{ partial "list.html" (dict "items" $.Site.Data "id" "programmes" "layout" "wrap") }}
+      {{ partial "list.html" (dict "items" hugo.Data "id" "programmes" "layout" "wrap") }}
       <small class="note">{{ i18n "article" (dict "title" "Data Visualisation Programmes and Qualifications" "link" "https://www.visualisingdata.com/2018/06/data-visualisation-programmes-qualifications/") | safeHTML }}</small>
       <small class="note">{{ i18n "phdpositions" (dict "link" "https://vis-phd-positions.netlify.app/") | safeHTML }}</small>
     </div>

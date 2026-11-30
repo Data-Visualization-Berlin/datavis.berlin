@@ -30,7 +30,7 @@
   {{ else if eq .Site.Language.Lang "de" }}
   <meta property="og:locale" content="de_DE">
   {{ else }}
-  <meta property="og:locale" content="{{ .Site.LanguageCode }}">
+  <meta property="og:locale" content="{{ .Site.Language.Locale }}">
   {{ end }}
 
   <link rel="icon" sizes="196x196" href="{{ "favicon-196x196.png" | absURL }}">
@@ -79,7 +79,7 @@
     "description" .Site.Params.description
     "keywords" .Site.Params.keywords
     "image" ("preview-fb.png" | absURL)
-    "inLanguage" .Site.LanguageCode
+    "inLanguage" .Site.Language.Locale
     "license" "https://creativecommons.org/publicdomain/zero/1.0/"
     "author" $author
     "publisher" $publisher

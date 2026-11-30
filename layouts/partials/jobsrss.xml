@@ -1,6 +1,6 @@
 {{- $ctx := .context -}}
 {{- $format := .format -}}
-{{- $pages := where (index $ctx.Sites 0).RegularPages "Section" "jobs" -}}
+{{- $pages := where (index hugo.Sites 0).RegularPages "Section" "jobs" -}}
 {{- $lastBuildDate := now -}}
 {{- if gt (len $pages) 0 -}}{{- $lastBuildDate = (index $pages 0).Date -}}{{- end -}}
 {{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
@@ -9,9 +9,8 @@
     <title>{{ if eq  $ctx.Title  $ctx.Site.Title }}{{ $ctx.Site.Title }}{{ else }}{{ with $ctx.Title }}{{.}} on {{ end }}{{ $ctx.Site.Title }}{{ end }} Jobs</title>
     <link>{{ $ctx.Permalink }}#jobs</link>
     <description>Recent job offerings on {{ $ctx.Site.Title }}</description>
-    {{ with $ctx.Site.LanguageCode }}<language>{{.}}</language>{{end}}
-    {{ with $ctx.Site.Author.email }}<managingEditor>{{.}}{{ with $ctx.Site.Author.name }} ({{.}}){{end}}</managingEditor>{{end}}{{ with $ctx.Site.Author.email }}
-    <webMaster>{{.}}{{ with $ctx.Site.Author.name }} ({{.}}){{end}}</webMaster>{{end}}{{ with $ctx.Site.Copyright }}
+    {{ with $ctx.Site.Language.Locale }}<language>{{.}}</language>{{end}}
+    {{ with $ctx.Site.Copyright }}
     <copyright>{{.}}</copyright>{{end}}
     <lastBuildDate>{{ $lastBuildDate.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</lastBuildDate>
     <ttl>1440</ttl>
