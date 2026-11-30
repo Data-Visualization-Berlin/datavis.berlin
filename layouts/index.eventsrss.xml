@@ -11,13 +11,15 @@
     {{ with .OutputFormats.Get "eventsrss" }}
     {{ printf "<atom:link href=%q rel=\"self\" type=%q />" .Permalink .MediaType | safeHTML }}
     {{ end }}
-    {{ range $pages }}
+    {{ range sort $pages ".Params.created_at" "desc" }}
+    {{- $announced := time.AsTime (.Params.created_at | default .Date) }}
+    {{- $when := printf "%s, %s" (partial "date.html" .Date) (.Date.Format "15:04") }}
     <item>
-      <title>{{ .Title }}</title>
+      <title>{{ .Title }} ({{ partial "date.html" .Date }})</title>
       <link>{{ if eq .Params.organiser "Datavis Meetup Berlin" }}{{ .Permalink }}{{ else }}{{ .Params.link }}{{ end }}</link>
-      <pubDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</pubDate>
+      <pubDate>{{ $announced.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</pubDate>
       <guid isPermaLink="false">{{ .File.BaseFileName }}</guid>
-      <description>{{ .Params.description | markdownify | transform.XMLEscape | safeHTML }}</description>
+      <description>{{ printf "<p><strong>%s</strong> – %s<br>%s</p>%s" $when .Params.location .Params.organiser (.Params.description | markdownify) | transform.XMLEscape | safeHTML }}</description>
     </item>
     {{ end }}
   </channel>

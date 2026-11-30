@@ -67,3 +67,10 @@ buildFuture = true
     [languages.de.params]
       description = "Eine offene Liste der Datenvisualisierungsszene in Berlin. Alle Menschen, Dinge und Orte, die mit Visualisierung, Infografik, Datenkunst, Datenjournalismus, Forschung und Datenanwendungen zu tun haben, sind willkommen!"
       keywords = "Visualisierung Daten Infografik Design Informationsgrafik Datenjournalismus DDJ Statistik Interfacedesign"
+
+# Events are maintained once and shown on both language sites
+[[cascade]]
+  [cascade.sites.matrix]
+    languages = ["**"]
+  [cascade.target]
+    path = "/events/**"

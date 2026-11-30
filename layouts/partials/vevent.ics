@@ -2,7 +2,7 @@ BEGIN:VEVENT
 UID:{{ .File.UniqueID }}@datavis.berlin
 DTSTAMP:{{ now.UTC.Format "20060102T150405Z" }}
 DTSTART:{{ .Date.UTC.Format "20060102T150405Z" }}
-SUMMARY:{{ partial "ical-escape.html" .Title }}
+SUMMARY:{{ partial "ical-escape.html" (printf "%s: %s" .Params.organiser .Title) }}
 LOCATION:{{ partial "ical-escape.html" .Params.location }}
 DESCRIPTION:{{ partial "ical-escape.html" .Params.description }}
 CATEGORIES:{{ partial "ical-escape.html" .Params.organiser }}

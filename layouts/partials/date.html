@@ -1,0 +1,11 @@
+{{- /* British-style date: "2nd December 2026" (EN) / "2. Dezember 2026" (DE) */ -}}
+{{- $d := .Day -}}
+{{- $suffix := "." -}}
+{{- if eq site.Language.Lang "en" -}}
+  {{- $suffix = "th" -}}
+  {{- if not (in (slice 11 12 13) $d) -}}
+    {{- $last := mod $d 10 -}}
+    {{- if eq $last 1 }}{{ $suffix = "st" }}{{ else if eq $last 2 }}{{ $suffix = "nd" }}{{ else if eq $last 3 }}{{ $suffix = "rd" }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- printf "%d%s %s %d" $d $suffix (i18n (.Format "January")) .Year -}}

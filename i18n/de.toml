@@ -5,7 +5,7 @@ other = "Events"
 other = "Momentan gibt es keine bevorstehenden Events."
 
 [eventsnote]
-other = 'Abonniere den <a href="{{ .rss }}">RSS-Feed</a> oder den <a href="{{ .ical }}">iCal-Kalender</a>, um über kommende Events informiert zu bleiben.'
+other = 'Abonniere den <a href="{{ .rss }}">RSS-Feed</a> oder den Kalender (<a href="{{ .ical }}">iCal</a>, <a href="{{ .google }}">Google Kalender</a>), um über kommende Events informiert zu bleiben.'
 
 [external]
 other = "Externes Event"
@@ -13,8 +13,8 @@ other = "Externes Event"
 [moreinfo]
 other = "Mehr Informationen"
 
-[addtocalendar]
-other = "Zum Kalender hinzufügen"
+[downloadcalendar]
+other = "Kalendereintrag herunterladen"
 
 [professional]
 other = "Professionelle Datenvisualisierung"

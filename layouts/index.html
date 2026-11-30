@@ -19,7 +19,8 @@
       {{ partial "headline.html" (dict "id" "events" "label" (i18n "events")) }}
       <section aria-labelledby="events" style="margin-top: 1em;">
         {{ partial "events.html" (dict "context" . "id" "events") }}
-        <small class="note">{{ i18n "eventsnote" (dict "rss" ("events.xml" | absURL) "ical" ("events.ics" | absURL)) | safeHTML }}</small>
+        {{ $webcal := replaceRE "^https?://" "webcal://" ("events.ics" | absURL) }}
+        <small class="note">{{ i18n "eventsnote" (dict "rss" ("events.xml" | absURL) "ical" $webcal "google" (printf "https://calendar.google.com/calendar/r?cid=%s" ($webcal | urlquery))) | safeHTML }}</small>
       </section>
       {{ partial "headline.html" (dict "id" "professional" "label" (i18n "professional")) }}
       <section aria-labelledby="professional">
