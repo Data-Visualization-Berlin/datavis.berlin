@@ -1,0 +1,6 @@
+.git
+public
+resources
+.DS_Store
+.claude
+blc/node_modules
